@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bloqueo">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="styles.css">
+<script>
+/* iOS standalone + black-translucent: el área útil mide pantalla − barra de estado.
+   Se fuerza la altura física de la pantalla para cubrir hasta el borde inferior. */
+(function () {
+  var d = document.documentElement;
+  function fit() {
+    var standalone = window.navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+    var portrait = window.innerWidth < window.innerHeight;
+    var h = window.innerHeight;
+    if (standalone && portrait && screen.height > h) h = screen.height;
+    d.style.setProperty('--app-h', h + 'px');
+    d.classList.toggle('pwa-fix', standalone);
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', function () { setTimeout(fit, 300); });
+})();
+</script>
+<title>Bloqueo</title>
+</head>
+<body class="s-lock">
+
+<div id="app">
+<div id="wallpaper-layer"></div>
+<div id="blur"></div>
+
+<!-- ============ PANTALLA DE BLOQUEO ============ -->
+<section id="lock" class="screen">
+  <div id="lk-head">
+    <svg id="lk-icon" class="ios-lock-svg" viewBox="0 0 16 22" width="16" height="22" aria-hidden="true"><path d="M4 10V6.5a4 4 0 0 1 8 0V10" fill="none" stroke="currentColor" stroke-width="2"/><rect x="1" y="9.5" width="14" height="12" rx="2.5" fill="currentColor"/></svg>
+    <div id="lk-date">lunes, 14 de diciembre</div>
+    <div id="lk-time">12:56</div>
+  </div>
+  <div id="lk-bottom">
+    <button class="qbtn" id="btn-torch" type="button" aria-label="Linterna">
+      <svg viewBox="0 0 24 24"><path d="M8 2.5h8v3.2l-2 3.3v12a1.5 1.5 0 0 1-1.5 1.5h-1A1.5 1.5 0 0 1 10 21V9L8 5.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 5.6h8" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="13.5" r="1.3" fill="currentColor"/></svg>
+    </button>
+    <button class="qbtn" id="btn-cam" type="button" aria-label="Cámara">
+      <svg viewBox="0 0 24 24"><path d="M3 8.6c0-1.2.9-2.1 2.1-2.1h2.4l1.4-2h6.2l1.4 2h2.4c1.2 0 2.1.9 2.1 2.1v9.3c0 1.2-.9 2.1-2.1 2.1H5.1C3.9 20 3 19.1 3 17.9z" fill="currentColor"/><circle cx="12" cy="13" r="3.6" fill="none" stroke="#3a3a40" stroke-width="1.6"/></svg>
+    </button>
+  </div>
+</section>
+
+<!-- ============ PANTALLA DE CÓDIGO ============ -->
+<section id="pass" class="screen">
+  <div id="ps-title">Introducir código</div>
+  <div id="dots"></div>
+  <div id="pad">
+    <button class="key" data-d="1" type="button"><span class="n">1</span><span class="l">&nbsp;</span></button>
+    <button class="key" data-d="2" type="button"><span class="n">2</span><span class="l">ABC</span></button>
+    <button class="key" data-d="3" type="button"><span class="n">3</span><span class="l">DEF</span></button>
+    <button class="key" data-d="4" type="button"><span class="n">4</span><span class="l">GHI</span></button>
+    <button class="key" data-d="5" type="button"><span class="n">5</span><span class="l">JKL</span></button>
+    <button class="key" data-d="6" type="button"><span class="n">6</span><span class="l">MNO</span></button>
+    <button class="key" data-d="7" type="button"><span class="n">7</span><span class="l">PQRS</span></button>
+    <button class="key" data-d="8" type="button"><span class="n">8</span><span class="l">TUV</span></button>
+    <button class="key" data-d="9" type="button"><span class="n">9</span><span class="l">WXYZ</span></button>
+    <span></span>
+    <button class="key zero" data-d="0" type="button"><span class="n">0</span></button>
+    <span></span>
+  </div>
+  <div id="ps-bottom">
+    <button id="btn-emerg" type="button">Emergencia</button>
+    <button id="btn-cancel" type="button">Cancelar</button>
+  </div>
+</section>
+
+<!-- ============ DESBLOQUEADO ============ -->
+<section id="home" class="screen">
+  <img id="home-img" alt="">
+  <div id="home-corner"></div>
+</section>
+
+<div id="homebar"></div>
+<i id="mdot"></i>
+</div><!-- /#app -->
+
+<!-- ============ PANEL SECRETO ============ -->
+<div id="panel" hidden>
+  <div class="p-head"><h2>Ajustes del truco</h2></div>
+
+  <div class="p-h">Código secreto</div>
+  <div class="p-group p-pad">
+    <input class="p-in pin" id="pin" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="4 o 6 dígitos">
+    <div class="chips" id="chips"></div>
+    <div class="p-note" id="pin-note"></div>
+  </div>
+
+  <div class="p-h">Modo</div>
+  <div class="p-group p-pad">
+    <div class="seg" id="mode">
+      <button type="button" data-m="mic">Golpes (Micrófono)</button>
+      <button type="button" data-m="rhythm">Ritmo (Sin micro)</button>
+    </div>
+  </div>
+
+  <div class="p-h">Calibrador de micrófono</div>
+  <div class="p-group p-pad">
+    <button class="p-btn" id="btn-test" type="button">Probar micrófono</button>
+    <div class="meter"><div class="meter-fill" id="m-fill"></div><div class="meter-dyn" id="m-dyn"></div><div class="meter-thr" id="m-thr"></div></div>
+    <div class="hits"><span id="hit-dot"></span><span>Golpes detectados: <b id="hit-count">0</b></span></div>
+    <label class="sl"><span>Umbral <b id="v-thr"></b></span><input type="range" id="thr" min="0.01" max="0.6" step="0.01"></label>
+    <label class="sl"><span>Filtro anti-voz (ratio) <b id="v-ratio"></b></span><input type="range" id="ratio" min="1.5" max="20" step="0.5"></label>
+    <label class="sl"><span>Cooldown <b id="v-cool"></b></span><input type="range" id="cool" min="150" max="1500" step="10"></label>
+    <div class="p-note">Barra blanca: nivel tras el filtro paso alto (1250 Hz). Línea amarilla: umbral fijo. Línea gris: umbral dinámico (ruido ambiente × ratio). Un golpe cuenta si supera las dos.</div>
+  </div>
+
+  <div class="p-h">Modo Ritmo</div>
+  <div class="p-group p-pad">
+    <label class="sl"><span>Espera inicial <b id="v-delay"></b></span><input type="range" id="delay" min="0.5" max="10" step="0.5"></label>
+    <label class="sl"><span>Intervalo entre dígitos <b id="v-interval"></b></span><input type="range" id="interval" min="0.4" max="3" step="0.1"></label>
+  </div>
+
+  <div class="p-h">Imágenes</div>
+  <div class="p-group p-pad">
+    <div class="imgrow">
+      <div class="thumb" id="th-wall"></div>
+      <div class="imgctl"><b>Fondo de bloqueo</b>
+        <label class="p-btn small">Elegir imagen<input type="file" accept="image/*" id="f-wall" hidden></label>
+        <button class="p-link" type="button" data-del="wall">Quitar</button></div>
+    </div>
+    <div class="imgrow">
+      <div class="thumb" id="th-home"></div>
+      <div class="imgctl"><b>Captura de inicio</b>
+        <label class="p-btn small">Elegir imagen<input type="file" accept="image/*" id="f-home" hidden></label>
+        <button class="p-link" type="button" data-del="home">Quitar</button></div>
+    </div>
+  </div>
+
+  <div class="p-h">Otros</div>
+  <div class="p-group">
+    <label class="p-row"><span>Dibujar barra de inicio en el bloqueo</span><input type="checkbox" class="sw" id="homebar-on"></label>
+  </div>
+
+  <button class="p-big" id="btn-save" type="button">Guardar y Bloquear</button>
+  <p class="p-foot">Abrir este panel: mantener 2 s la hora del bloqueo · triple toque en «Cancelar» · mantener 2 s la esquina superior izquierda de la captura de inicio.</p>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
