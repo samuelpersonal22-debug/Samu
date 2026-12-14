@@ -1,0 +1,4 @@
+/*
+  Permissions-Policy: microphone=(self)
+/sw.js
+  Cache-Control: no-cache
