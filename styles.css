@@ -5,12 +5,16 @@
   --ease: cubic-bezier(.32, .72, 0, 1);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-html, body { position: fixed; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; overflow: hidden; }
-#app, #wallpaper-layer, .screen { position: fixed; inset: 0; width: 100%; height: 100%; }
-/* Altura física de la pantalla en modo app (ver script en index.html) */
+/* Pantalla completa hasta el borde físico (detrás de la Isla Dinámica y del Home Indicator) */
+html, body, #app, #wallpaper-layer, .screen {
+  position: fixed; top: 0; left: 0; margin: 0; padding: 0;
+  width: 100vw; height: 100vh; min-height: -webkit-fill-available;
+  overflow: hidden;
+}
+/* Refuerzo en modo app: altura física medida por el script de index.html */
 html.pwa-fix, html.pwa-fix body, html.pwa-fix #app, html.pwa-fix #wallpaper-layer,
 html.pwa-fix #blur, html.pwa-fix .screen, html.pwa-fix #panel {
-  top: 0; bottom: auto; height: var(--app-h, 100%); min-height: var(--app-h, 100%);
+  top: 0; bottom: auto; height: max(100vh, var(--app-h, 100vh));
 }
 html, body {
   background: #000; color: #fff; overflow: hidden; overscroll-behavior: none;
@@ -32,7 +36,7 @@ svg { display: block; }
   transition: transform .5s var(--ease);
 }
 #blur {
-  position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none;
+  position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 1; pointer-events: none;
   -webkit-backdrop-filter: blur(36px) saturate(150%); backdrop-filter: blur(36px) saturate(150%);
   background: rgba(0, 0, 0, .28);
   opacity: 0; transition: opacity .38s var(--ease);
@@ -45,7 +49,7 @@ body.s-pass #lock, body.s-home #lock { transform: translateY(-120px); opacity: 0
 #lk-head { position: absolute; left: 0; right: 0; top: calc(var(--sat) + 6px); text-align: center; }
 #lk-date, #lk-time { text-shadow: 0 1px 12px rgba(0,0,0,.18); }
 .ios-lock-svg {
-  display: block; width: 16px; height: 22px; margin: 0 auto 8px;
+  display: block; width: 15px; height: 21px; margin: 0 auto 8px;
   color: #fff; opacity: 1; filter: none; transform: none;
   shape-rendering: geometricPrecision;
 }
@@ -59,7 +63,7 @@ body.s-pass #lock, body.s-home #lock { transform: translateY(-120px); opacity: 0
   -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
 }
 #lk-bottom {
-  position: absolute; left: 46px; right: 46px; bottom: calc(var(--sab) + 12px);
+  position: absolute; left: 46px; right: 46px; bottom: calc(env(safe-area-inset-bottom, 34px) + 16px);
   display: flex; justify-content: space-between;
 }
 .qbtn {
